@@ -70,7 +70,7 @@
       pointer-events: none; opacity: 0; transition: opacity 0.35s;
     }
 
-    /* FULLSCREEN PROPOSAL SCREEN (Exact Video Style) */
+    /* FULLSCREEN PROPOSAL SCREEN */
     #proposal-overlay {
       position: fixed; inset: 0; z-index: 40;
       background: radial-gradient(circle at center, #fcfaf5 0%, #ebe3d5 100%);
@@ -185,7 +185,7 @@
       "last chance... 🥺❤️"
     ];
 
-    // Fallback art if img/1.jpg ... img/20.jpg is missing
+    // Fallback art if any image fails to load
     function makeFallbackTexture(idx) {
       const c = document.createElement('canvas');
       c.width = 512; c.height = 680;
@@ -207,14 +207,14 @@
       ctx.fillText(`${BOY_NAME} & ${GIRL_NAME}`, 256, 355);
       ctx.font = '18px sans-serif';
       ctx.fillStyle = 'rgba(255,255,255,0.8)';
-      ctx.fillText(`img/${idx + 1}.jpg`, 256, 395);
+      ctx.fillText(`Memory #${idx + 1}`, 256, 395);
 
       const t = new THREE.CanvasTexture(c);
       t.needsUpdate = true;
       return t;
     }
 
-    // SCENE & CAMERA (Exact angle from video 00:27 - 00:34)
+    // SCENE & CAMERA
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x181818);
@@ -238,7 +238,7 @@
     controls.maxPolarAngle = Math.PI * 0.485;
     controls.target.set(0, 2.0, -1.5);
 
-    // LIGHTING (Soft museum ambient + overhead gallery spotlights)
+    // LIGHTING
     scene.add(new THREE.AmbientLight(0xfffaf2, 0.72));
 
     const overheadLight = new THREE.DirectionalLight(0xfff4e4, 0.65);
@@ -251,7 +251,6 @@
     // ==========================================
     // ARCHITECTURAL MODERN MUSEUM (Multi-Wing)
     // ==========================================
-    // Light Limestone Tile Floor
     const floorCanvas = document.createElement('canvas');
     floorCanvas.width = 512; floorCanvas.height = 512;
     const fCtx = floorCanvas.getContext('2d');
@@ -271,7 +270,6 @@
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // Dark Acoustic Grid Ceiling (Exact match to Video 00:27 - 00:49)
     const ceilCanvas = document.createElement('canvas');
     ceilCanvas.width = 256; ceilCanvas.height = 256;
     const cCtx = ceilCanvas.getContext('2d');
@@ -291,12 +289,10 @@
     ceiling.position.y = 7.6;
     scene.add(ceiling);
 
-    // Wall Materials
     const galleryWhiteMat = new THREE.MeshStandardMaterial({ color: 0xe6e2da, roughness: 0.85 });
     const matteBlackMat = new THREE.MeshStandardMaterial({ color: 0x19191a, roughness: 0.82 });
     const plinthWhiteMat = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.55 });
 
-    // Outer Perimeter Walls (36 x 36 hall)
     const outerNorth = new THREE.Mesh(new THREE.BoxGeometry(36, 7.6, 0.4), galleryWhiteMat);
     outerNorth.position.set(0, 3.8, -17.8);
     scene.add(outerNorth);
@@ -313,7 +309,6 @@
     outerEast.position.set(17.8, 3.8, 0);
     scene.add(outerEast);
 
-    // Interior Wing Partition Walls (Creates Left Wing, Center Atrium & Right Wing just like Video 00:41-00:49!)
     const leftWingPartition = new THREE.Mesh(new THREE.BoxGeometry(0.45, 7.6, 15), galleryWhiteMat);
     leftWingPartition.position.set(-8.8, 3.8, -1.5);
     leftWingPartition.castShadow = true;
@@ -326,7 +321,6 @@
     rightWingPartition.receiveShadow = true;
     scene.add(rightWingPartition);
 
-    // Wooden Double Entrance Doors on South-East Wall (Matches Video 00:47 - 00:48!)
     const exitDoorGroup = new THREE.Group();
     const doorTrim = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.4, 0.25), plinthWhiteMat);
     const doorWood = new THREE.Mesh(
@@ -338,20 +332,17 @@
     exitDoorGroup.position.set(11.5, 2.2, 17.55);
     scene.add(exitDoorGroup);
 
-    // CENTRAL MONOLITH & RAISED WHITE PLATFORM (Exact match to Video 00:27 - 00:35)
     const centralMonolith = new THREE.Mesh(new THREE.BoxGeometry(7.6, 5.8, 0.65), matteBlackMat);
     centralMonolith.position.set(0, 2.9, -2.2);
     centralMonolith.castShadow = true;
     centralMonolith.receiveShadow = true;
     scene.add(centralMonolith);
 
-    // Wide Low White Platform around base of Central Monolith
     const basePlatform = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.42, 3.2), plinthWhiteMat);
     basePlatform.position.set(0, 0.21, -2.0);
     basePlatform.receiveShadow = true;
     scene.add(basePlatform);
 
-    // Slanted Dedication Plaque in front ("A PERMANENT COLLECTION / For Srijana / With love, Rajan")
     const plaqueStand = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.05, 0.85), plinthWhiteMat);
     plaqueStand.position.set(0, 0.525, -0.35);
     plaqueStand.castShadow = true;
@@ -379,7 +370,6 @@
     plaqueFace.rotation.x = -0.38;
     scene.add(plaqueFace);
 
-    // Decorative White Pedestals with Small Potted Plants (Matches Video 00:43)
     function addPlantPedestal(x, z) {
       const ped = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.35, 0.95), plinthWhiteMat);
       ped.position.set(x, 0.675, z);
@@ -399,7 +389,6 @@
     addPlantPedestal(-13.2, -11.5);
     addPlantPedestal(13.2, -11.5);
 
-    // Gallery Bench behind Central Monolith (Matches Video 00:39)
     const bench = new THREE.Group();
     const bTop = new THREE.Mesh(
       new THREE.BoxGeometry(3.2, 0.14, 0.9),
@@ -418,7 +407,6 @@
     bench.position.set(0, 0, -6.2);
     scene.add(bench);
 
-    // Interactive Gallery Screen on Back of Central Monolith (for Proposal)
     const screenCanvas = document.createElement('canvas');
     screenCanvas.width = 800; screenCanvas.height = 500;
     const sCtx = screenCanvas.getContext('2d');
@@ -461,37 +449,36 @@
     scene.add(galleryScreenMesh);
 
     // ========================================================
-    // 20 FRAMED PHOTOS WITH OVERHEAD MUSEUM SPOTLIGHTING
-    // Loaded directly from img/1.jpg ... img/20.jpg
+    // 20 FRAMED PHOTOS (Matches img/1.JPG ... img/20.JPG & .PNG)
     // ========================================================
     const frameLayout = [
       // #1: Centerpiece Portrait on Front of Black Monolith
       { pos: [0, 3.1, -1.86], rotY: 0, scale: 1.28 },
 
-      // #2 - #4: North Wall (Behind Central Monolith)
+      // #2 - #4: North Wall
       { pos: [-11.5, 2.9, -17.55], rotY: 0, scale: 1.0 },
       { pos: [0, 2.9, -17.55], rotY: 0, scale: 1.05 },
       { pos: [11.5, 2.9, -17.55], rotY: 0, scale: 1.0 },
 
-      // #5 - #8: Outer West Wall (Left Wing)
+      // #5 - #8: Outer West Wall
       { pos: [-17.55, 2.9, -11], rotY: Math.PI / 2, scale: 1.0 },
       { pos: [-17.55, 2.9, -3.5], rotY: Math.PI / 2, scale: 1.0 },
       { pos: [-17.55, 2.9, 4], rotY: Math.PI / 2, scale: 1.0 },
       { pos: [-17.55, 2.9, 11.5], rotY: Math.PI / 2, scale: 1.0 },
 
-      // #9 - #12: Left Partition Wall (Both Sides)
+      // #9 - #12: Left Partition Wall
       { pos: [-9.05, 2.9, -5.5], rotY: -Math.PI / 2, scale: 0.95 },
       { pos: [-9.05, 2.9, 2.5], rotY: -Math.PI / 2, scale: 0.95 },
       { pos: [-8.55, 2.9, -5.5], rotY: Math.PI / 2, scale: 0.95 },
       { pos: [-8.55, 2.9, 2.5], rotY: Math.PI / 2, scale: 0.95 },
 
-      // #13 - #16: Right Partition Wall (Both Sides)
+      // #13 - #16: Right Partition Wall
       { pos: [8.55, 2.9, -5.5], rotY: -Math.PI / 2, scale: 0.95 },
       { pos: [8.55, 2.9, 2.5], rotY: -Math.PI / 2, scale: 0.95 },
       { pos: [9.05, 2.9, -5.5], rotY: Math.PI / 2, scale: 0.95 },
       { pos: [9.05, 2.9, 2.5], rotY: Math.PI / 2, scale: 0.95 },
 
-      // #17 - #20: Outer East Wall (Right Wing)
+      // #17 - #20: Outer East Wall
       { pos: [17.55, 2.9, -11], rotY: -Math.PI / 2, scale: 1.0 },
       { pos: [17.55, 2.9, -3.5], rotY: -Math.PI / 2, scale: 1.0 },
       { pos: [17.55, 2.9, 4], rotY: -Math.PI / 2, scale: 1.0 },
@@ -500,11 +487,11 @@
 
     const texLoader = new THREE.TextureLoader();
     const clickableFrames = [];
+    const pngNumbers = [3, 4, 7, 8, 9, 10];
 
     frameLayout.forEach((fp, idx) => {
       const fGroup = new THREE.Group();
 
-      // Matte black gallery frame + white museum mat board
       const outerFrame = new THREE.Mesh(
         new THREE.BoxGeometry(2.15 * fp.scale, 2.75 * fp.scale, 0.1),
         new THREE.MeshStandardMaterial({ color: 0x161617, roughness: 0.45 })
@@ -523,8 +510,9 @@
       photoPlane.position.z = 0.056;
       photoPlane.userData = { idx, fp };
 
+      const ext = pngNumbers.includes(idx + 1) ? 'PNG' : 'JPG';
       texLoader.load(
-        `img/${idx + 1}.jpg`,
+        `img/${idx + 1}.${ext}`,
         (loaded) => {
           photoMat.map = loaded;
           photoMat.needsUpdate = true;
@@ -533,7 +521,6 @@
         () => {}
       );
 
-      // Ceiling track spotlight fixture + warm light cone above each painting
       const trackCan = new THREE.Mesh(
         new THREE.CylinderGeometry(0.08, 0.1, 0.24, 12),
         new THREE.MeshBasicMaterial({ color: 0x111111 })
@@ -680,7 +667,6 @@
     const rajan = buildRajan();
     const srijana = buildSrijana();
 
-    // Start standing side-by-side in front of the Central Monolith & "For Srijana" plaque (Video 00:27 - 00:34)
     srijana.position.set(-1.35, 0, 1.35);
     srijana.rotation.y = Math.PI;
     rajan.position.set(1.35, 0, 1.35);
@@ -732,7 +718,7 @@
       toast("Drag to look 360° • Tap any photo or floor to walk • Tap Rajan to hug ❤️", 4200);
     }
 
-    // RAYCAST INTERACTION (NO HUD BUTTONS)
+    // RAYCAST INTERACTION
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let downPos = { x: 0, y: 0 };
@@ -760,7 +746,7 @@
         return;
       }
 
-      // 3. Tap on any of the 20 Framed Photos -> Walk & Focus Cleanly
+      // 3. Tap on any of the 20 Framed Photos
       const fHits = raycaster.intersectObjects(clickableFrames);
       if (fHits.length > 0) {
         const { idx, fp } = fHits[0].object.userData;
